@@ -16,7 +16,10 @@ import java.util.List;
 public class DoctorController {
 
     private final AppointmentService appointmentService;
-
+    
+    public DoctorController(AppointmentService appointmentService) {
+        this.appointmentService = appointmentService;
+    }
     @GetMapping("/appointments")
     public ResponseEntity<List<AppointmentResponseDto>> getAllAppointmentsOfDoctor() {
         return ResponseEntity.ok(appointmentService.getAllAppointmentsOfDoctor(1L));

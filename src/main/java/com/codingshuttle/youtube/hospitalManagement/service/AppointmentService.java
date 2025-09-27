@@ -26,7 +26,16 @@ public class AppointmentService {
     private final PatientRepository patientRepository;
     private final ModelMapper modelMapper;
 
-    @Transactional
+    public AppointmentService(AppointmentRepository appointmentRepository, DoctorRepository doctorRepository,
+			PatientRepository patientRepository, ModelMapper modelMapper) {
+		super();
+		this.appointmentRepository = appointmentRepository;
+		this.doctorRepository = doctorRepository;
+		this.patientRepository = patientRepository;
+		this.modelMapper = modelMapper;
+	}
+
+	@Transactional
     public AppointmentResponseDto createNewAppointment(CreateAppointmentRequestDto createAppointmentRequestDto) {
         Long doctorId = createAppointmentRequestDto.getDoctorId();
         Long patientId = createAppointmentRequestDto.getPatientId();
@@ -35,6 +44,7 @@ public class AppointmentService {
                 .orElseThrow(() -> new EntityNotFoundException("Patient not found with ID: " + patientId));
         Doctor doctor = doctorRepository.findById(doctorId)
                 .orElseThrow(() -> new EntityNotFoundException("Doctor not found with ID: " + doctorId));
+
         Appointment appointment = Appointment.builder()
                 .reason(createAppointmentRequestDto.getReason())
                 .appointmentTime(createAppointmentRequestDto.getAppointmentTime())
@@ -42,7 +52,7 @@ public class AppointmentService {
 
         appointment.setPatient(patient);
         appointment.setDoctor(doctor);
-        patient.getAppointments().add(appointment); // to maintain consistency
+        patient.getAppointments().add(appointment); // bidirectional consistency
 
         appointment = appointmentRepository.save(appointment);
         return modelMapper.map(appointment, AppointmentResponseDto.class);
@@ -53,9 +63,8 @@ public class AppointmentService {
         Appointment appointment = appointmentRepository.findById(appointmentId).orElseThrow();
         Doctor doctor = doctorRepository.findById(doctorId).orElseThrow();
 
-        appointment.setDoctor(doctor); // this will automatically call the update, because it is dirty
-
-        doctor.getAppointments().add(appointment); // just for bidirectional consistency
+        appointment.setDoctor(doctor); 
+        doctor.getAppointments().add(appointment);
 
         return appointment;
     }

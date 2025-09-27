@@ -16,7 +16,13 @@ public class InsuranceService {
     private final InsuranceRepository insuranceRepository;
     private final PatientRepository patientRepository;
 
-    @Transactional
+    public InsuranceService(InsuranceRepository insuranceRepository, PatientRepository patientRepository) {
+		super();
+		this.insuranceRepository = insuranceRepository;
+		this.patientRepository = patientRepository;
+	}
+
+	@Transactional
     public Patient assignInsuranceToPatient(Insurance insurance, Long patientId) {
         Patient patient = patientRepository.findById(patientId)
                 .orElseThrow(() -> new EntityNotFoundException("Patient not found with id: " + patientId));

@@ -16,7 +16,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AdminController {
 
-    private final PatientService patientService;
+    private final PatientService patientService  ;
+    public AdminController(PatientService patientService) {
+        this.patientService = patientService;
+    }
 
     @GetMapping("/patients")
     public ResponseEntity<List<PatientResponseDto>> getAllPatients(

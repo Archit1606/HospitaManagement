@@ -7,6 +7,7 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,12 @@ public class PatientService {
 
     private final PatientRepository patientRepository;
     private final ModelMapper modelMapper;
+    @Autowired
+    public PatientService(PatientRepository patientRepository, ModelMapper modelMapper) {
+        this.patientRepository = patientRepository;
+        this.modelMapper = modelMapper;
+    }
+
 
     @Transactional
     public PatientResponseDto getPatientById(Long patientId) {

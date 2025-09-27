@@ -15,10 +15,16 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class PatientController {
 
-    private final PatientService patientService;
-    private final AppointmentService appointmentService;
+    private final PatientService patientService  ;
+    private final AppointmentService appointmentService ;
 
-    @PostMapping("/appointments")
+    public PatientController(PatientService patientService, AppointmentService appointmentService) {
+		super();
+		this.patientService = patientService;
+		this.appointmentService = appointmentService;
+	}
+
+	@PostMapping("/appointments")
     public ResponseEntity<AppointmentResponseDto> createNewAppointment(@RequestBody CreateAppointmentRequestDto createAppointmentRequestDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(appointmentService.createNewAppointment(createAppointmentRequestDto));
     }

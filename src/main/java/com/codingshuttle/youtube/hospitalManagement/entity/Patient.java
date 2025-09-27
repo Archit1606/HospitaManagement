@@ -56,4 +56,101 @@ public class Patient {
 
     @OneToMany(mappedBy = "patient", cascade = {CascadeType.REMOVE}, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Appointment> appointments = new ArrayList<>();
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public LocalDate getBirthDate() {
+		return birthDate;
+	}
+
+	public void setBirthDate(LocalDate birthDate) {
+		this.birthDate = birthDate;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getGender() {
+		return gender;
+	}
+
+	public void setGender(String gender) {
+		this.gender = gender;
+	}
+
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public BloodGroupType getBloodGroup() {
+		return bloodGroup;
+	}
+
+	public void setBloodGroup(BloodGroupType bloodGroup) {
+		this.bloodGroup = bloodGroup;
+	}
+
+	public Insurance getInsurance() {
+		return insurance;
+	}
+
+	public void setInsurance(Insurance insurance) {
+		this.insurance = insurance;
+	}
+
+	public List<Appointment> getAppointments() {
+		return appointments;
+	}
+
+	public void setAppointments(List<Appointment> appointments) {
+		this.appointments = appointments;
+	}
+
+	@Override
+	public String toString() {
+		return "Patient [id=" + id + ", name=" + name + ", birthDate=" + birthDate + ", email=" + email + ", gender="
+				+ gender + ", createdAt=" + createdAt + ", bloodGroup=" + bloodGroup + ", insurance=" + insurance
+				+ ", appointments=" + appointments + "]";
+	}
+
+	public Patient(Long id, String name, LocalDate birthDate, String email, String gender, LocalDateTime createdAt,
+			BloodGroupType bloodGroup, Insurance insurance, List<Appointment> appointments) {
+		super();
+		this.id = id;
+		this.name = name;
+		this.birthDate = birthDate;
+		this.email = email;
+		this.gender = gender;
+		this.createdAt = createdAt;
+		this.bloodGroup = bloodGroup;
+		this.insurance = insurance;
+		this.appointments = appointments;
+	}
+
+	public Patient() {
+		super();
+	}
 }

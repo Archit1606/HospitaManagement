@@ -18,7 +18,13 @@ public class DoctorService {
     private final DoctorRepository doctorRepository;
     private final ModelMapper modelMapper;
 
-    public List<DoctorResponseDto> getAllDoctors() {
+    public DoctorService(DoctorRepository doctorRepository, ModelMapper modelMapper) {
+		super();
+		this.doctorRepository = doctorRepository;
+		this.modelMapper = modelMapper;
+	}
+
+	public List<DoctorResponseDto> getAllDoctors() {
         return doctorRepository.findAll()
                 .stream()
                 .map(doctor -> modelMapper.map(doctor, DoctorResponseDto.class))
