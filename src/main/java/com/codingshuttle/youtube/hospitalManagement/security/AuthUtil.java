@@ -31,5 +31,16 @@ public class AuthUtil {
 	            .signWith(getSecretKey())
 	            .compact();
 	}
+	 
+ 
+	public String getUsernameFromToken(String token) {
+	    return Jwts.parserBuilder()
+	              .setSigningKey(getSecretKey())
+	              .build()
+	              .parseClaimsJws(token)
+	              .getBody()            // ✅ getBody() se Claims milta hai
+	              .getSubject();        // ✅ subject (username) extract kar lo
+	}
+
 
 }
